@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Virtual Gift for You 💝</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <h1 class="nav-title">✨ Virtual Gift ✨</h1>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="toggleEditMode()">✏️ Edit</button>
+                    <button class="nav-btn download-btn" onclick="downloadPDF()">📥 Save as PDF</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Gift Container -->
+        <div class="gift-container" id="giftContainer">
+            
+            <!-- Header Section -->
+            <div class="header-section">
+                <div class="floating-hearts">
+                    <span class="heart">💕</span>
+                    <span class="heart">💖</span>
+                    <span class="heart">💝</span>
+                    <span class="heart">💗</span>
+                </div>
+                
+                <h2 class="recipient-name" id="recipientName" contenteditable="false">My Dearest ❤️</h2>
+                <p class="gift-message" id="giftMessage" contenteditable="false">
+                    This is a little piece of my heart, just for you 💕
+                </p>
+            </div>
+
+            <!-- Photo Gallery Section -->
+            <section class="gallery-section">
+                <h3 class="section-title">📸 Our Memories</h3>
+                <div class="photo-gallery" id="photoGallery">
+                    <div class="photo-card add-photo-card">
+                        <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+                        <label for="photoInput" class="add-photo-label">
+                            <span class="add-icon">+</span>
+                            <p>Add Photos</p>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities Section -->
+            <section class="activities-section">
+                <h3 class="section-title">🎮 Fun Activities</h3>
+                <div class="activities-grid">
+                    
+                    <!-- Love Quiz -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">🧩</span>
+                            <h4>Love Quiz</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <div class="quiz-item">
+                                <p><strong>Q: What's my favorite thing about you?</strong></p>
+                                <input type="text" placeholder="Your answer..." class="quiz-input">
+                            </div>
+                            <div class="quiz-item">
+                                <p><strong>Q: Our best memory together is...</strong></p>
+                                <input type="text" placeholder="Your answer..." class="quiz-input">
+                            </div>
+                            <div class="quiz-item">
+                                <p><strong>Q: You make me feel...</strong></p>
+                                <input type="text" placeholder="Your answer..." class="quiz-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Love Letter -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">💌</span>
+                            <h4>Love Letter</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <textarea id="loveLetter" placeholder="Write something sweet for them..." class="letter-input"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Reasons We Match -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">💑</span>
+                            <h4>Why We Match</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <div id="reasonsList" class="reasons-list">
+                                <div class="reason-item">
+                                    <input type="text" placeholder="Reason #1" class="reason-input">
+                                </div>
+                                <div class="reason-item">
+                                    <input type="text" placeholder="Reason #2" class="reason-input">
+                                </div>
+                                <div class="reason-item">
+                                    <input type="text" placeholder="Reason #3" class="reason-input">
+                                </div>
+                            </div>
+                            <button class="add-reason-btn" onclick="addReason()">+ Add More</button>
+                        </div>
+                    </div>
+
+                    <!-- This or That -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">🎯</span>
+                            <h4>This or That</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <div class="choice-pair">
+                                <p>Coffee ☕ or Tea 🍵?</p>
+                                <div class="choice-buttons">
+                                    <button class="choice-btn">☕</button>
+                                    <button class="choice-btn">🍵</button>
+                                </div>
+                            </div>
+                            <div class="choice-pair">
+                                <p>Beach 🏖️ or Mountains ⛰️?</p>
+                                <div class="choice-buttons">
+                                    <button class="choice-btn">🏖️</button>
+                                    <button class="choice-btn">⛰️</button>
+                                </div>
+                            </div>
+                            <div class="choice-pair">
+                                <p>Sunrise 🌅 or Sunset 🌅?</p>
+                                <div class="choice-buttons">
+                                    <button class="choice-btn">🌅</button>
+                                    <button class="choice-btn">🌅</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bucket List -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">🌍</span>
+                            <h4>Bucket List</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <div id="bucketList" class="bucket-list">
+                                <div class="bucket-item">
+                                    <input type="text" placeholder="Dream #1" class="bucket-input">
+                                </div>
+                                <div class="bucket-item">
+                                    <input type="text" placeholder="Dream #2" class="bucket-input">
+                                </div>
+                                <div class="bucket-item">
+                                    <input type="text" placeholder="Dream #3" class="bucket-input">
+                                </div>
+                            </div>
+                            <button class="add-dream-btn" onclick="addDream()">+ Add More</button>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div class="activity-card" onclick="toggleActivityContent(this)">
+                        <div class="activity-header">
+                            <span class="activity-emoji">⏰</span>
+                            <h4>Special Countdown</h4>
+                        </div>
+                        <div class="activity-content" style="display:none;">
+                            <label>Next special date:</label>
+                            <input type="date" id="countdownDate" class="date-input">
+                            <div id="countdownDisplay" class="countdown-display"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Customization Section -->
+            <section class="customization-section">
+                <h3 class="section-title">🎨 Personalize</h3>
+                <div class="customization-options">
+                    <div class="custom-field">
+                        <label for="recipientNameInput">Your Name:</label>
+                        <input type="text" id="recipientNameInput" placeholder="Your name..." value="My Dearest ❤️">
+                    </div>
+                    <div class="custom-field">
+                        <label for="giftMessageInput">Message:</label>
+                        <textarea id="giftMessageInput" placeholder="Write something special...">This is a little piece of my heart, just for you 💕</textarea>
+                    </div>
+                    <div class="custom-field">
+                        <label for="bgColorInput">Background Color:</label>
+                        <select id="bgColorInput">
+                            <option value="light-bg">Soft White</option>
+                            <option value="pink-bg">Pastel Pink</option>
+                            <option value="blue-bg">Baby Blue</option>
+                            <option value="gradient-bg">Dreamy Gradient</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Floating Animation Elements -->
+            <div class="floating-elements">
+                <span class="float-icon">✨</span>
+                <span class="float-icon">💕</span>
+                <span class="float-icon">🌸</span>
+                <span class="float-icon">✨</span>
+                <span class="float-icon">💖</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
